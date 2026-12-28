@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rue’s Digitals | Websites, software and branding for small businesses</title>
+<meta name="description" content="Rue’s Digitals builds websites, software and branding for small businesses. Type your business name and see a sample shopfront, website and brand.">
+<meta name="theme-color" content="#1b2c57">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%231f4a99'/%3E%3Crect x='3' y='3' width='26' height='26' rx='2' fill='none' stroke='%23fff' stroke-width='1.6'/%3E%3Ctext x='16' y='22.5' text-anchor='middle' font-family='Arial' font-weight='700' font-size='18' fill='%23fff'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Archivo+Black&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Oleo+Script&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+<script src="js/street.js" defer></script>
+<script src="js/demo.js" defer></script>
+<script src="js/packages.js" defer></script>
+<script src="js/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#yours">Skip to the main content</a>
+
+<header class="top" id="top">
+  <a class="plaque" href="#top" aria-label="Rue’s Digitals, back to the top"><span>Rue’s Digitals</span></a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav id="menu" aria-label="Main">
+    <a href="#services">Services</a>
+    <a href="#process">How we work</a>
+    <a href="#care">Website care</a>
+    <a href="#packages">Packages</a>
+    <a href="#faq">FAQ</a>
+    <a class="nav-cta" href="#contact">Send a message</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="stars" aria-hidden="true"></div>
+    <svg class="sun" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="44" fill="var(--sun)"/></svg>
+    <svg class="moon" viewBox="0 0 120 120" aria-hidden="true"><path d="M78 16a46 46 0 1 0 26 66A40 40 0 0 1 78 16z" fill="#f4ecd6"/></svg>
+    <svg class="clouds" viewBox="0 0 1600 400" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><g fill="#fff"><path d="M60 190a30 30 0 0 1 34-28 44 44 0 0 1 82-10 34 34 0 0 1 52 26 20 20 0 0 1 8 12z"/><path d="M1330 250a26 26 0 0 1 30-24 40 40 0 0 1 74-10 30 30 0 0 1 48 24 18 18 0 0 1 6 10z"/><path d="M240 300a18 18 0 0 1 22-16 28 28 0 0 1 52-6 22 22 0 0 1 32 22z"/></g></svg>
+    <svg class="far" viewBox="0 0 1600 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="#5f73a6" opacity=".55" d="M0 260V150l40-34h70l18 34V96l34-30 34 30v64h60v-40h20v-18h18v18h54l20 34h40V84h16l24-60 24 60h16v70h70l26-36h64l20 36h48v-60h14V74h16v20h60l26 40h44v-26l46-34 46 34v46h70l22-40h76l18 40V98h22l18-44 18 44h22v60h60l30-38h62l24 38h50v-46h70l36 40v110z"/><path fill="#46598c" opacity=".7" d="M0 260v-70h50l20-26h90l22 30h70v-24h18v-16h16v16h72l22 26h82l24-34h96l20 34h66v-18h84l24 22h58l26-32h92l24 32h72v-20h16v-14h18v14h70l22 26h88l24-30h86l24 30h68v78z"/></svg>
+
+    <div class="hero-copy" id="hero-copy">
+      <h1 id="hero-title">Make yours the best shopfront on&nbsp;the&nbsp;street.</h1>
+      <p>Rue’s Digitals builds websites, software and branding for small businesses.</p>
+      <form class="name-form" id="name-form" autocomplete="off">
+        <label class="vh" for="hero-name">Your business name</label>
+        <input id="hero-name" name="business" maxlength="26" placeholder="Your business name" enterkeyhint="go">
+        <label class="vh" for="hero-trade">Kind of business</label>
+        <select id="hero-trade" name="trade"></select>
+        <button class="btn btn-lamp" type="submit">Show my website</button>
+      </form>
+      <button class="sky" id="sky" type="button"></button>
+    </div>
+
+    <div class="stage" id="stage">
+      <div class="cam" id="cam"></div>
+    </div>
+    <p class="hint" id="hint">Pick any shop<span> to see its new website</span></p>
+    <div class="pan" aria-hidden="false">
+      <button type="button" data-pan="-1" aria-label="Look left along the street"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6"/></svg></button>
+      <button type="button" data-pan="1" aria-label="Look right along the street"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.5 4 6 6-6 6"/></svg></button>
+    </div>
+
+    <p class="vh" aria-live="polite" id="live"></p>
+  </section>
+
+  <section class="yours" id="yours" aria-labelledby="yours-title">
+    <div class="wrap">
+      <div class="yours-head">
+        <h2 id="yours-title">This could be <span id="yours-name">your business</span>.</h2>
+        <p>Change anything and watch it update. Your real website and brand are designed from scratch with you.</p>
+      </div>
+      <div class="bench">
+        <form class="controls" id="controls" autocomplete="off">
+          <div class="field"><label for="biz">Business name</label><input id="biz" maxlength="26" placeholder="Type your business name"></div>
+          <fieldset><legend>Kind of business</legend><div class="opts" id="opt-trade"></div></fieldset>
+          <fieldset><legend>Colour</legend><div class="opts paints" id="opt-paint"></div></fieldset>
+          <fieldset><legend>Lettering</legend><div class="opts letters" id="opt-letter"></div></fieldset>
+          <button class="btn btn-blue" type="button" id="open-demo">Open the demo website</button>
+        </form>
+        <div class="table" id="table" aria-live="off"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="services" id="services" aria-labelledby="services-title">
+    <div class="wrap">
+      <h2 id="services-title">One building, five floors of help</h2>
+      <div class="house-grid">
+        <div class="house" id="house" role="tablist" aria-label="Services by floor" aria-orientation="vertical"></div>
+        <div class="floor-panel" id="floor-panel" role="tabpanel" tabindex="0"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="auto" id="automation" aria-labelledby="auto-title">
+    <div class="wrap">
+      <div class="auto-head">
+        <h2 id="auto-title">One message comes in. The rest happens by itself.</h2>
+        <button class="btn btn-lamp" type="button" id="auto-run">Send a test enquiry</button>
+      </div>
+      <ol class="string" id="string"></ol>
+      <p class="sample">Demonstration only. Nothing is sent to anyone.</p>
+    </div>
+  </section>
+
+  <section class="process" id="process" aria-labelledby="process-title">
+    <div class="wrap process-grid">
+      <div class="build" id="build"></div>
+      <div class="steps">
+        <h2 id="process-title">From empty plot to opening day</h2>
+        <ol id="steps">
+          <li data-step="1"><h3>Discovery</h3><p>We talk about your idea, your customers and what the project needs to do for the business.</p></li>
+          <li data-step="2"><h3>Plan and proposal</h3><p>You get a written scope with deliverables, an estimated timeline and a budget to agree before work begins.</p></li>
+          <li data-step="3"><h3>Design and build</h3><p>We design the experience, then build the agreed solution.</p></li>
+          <li data-step="4"><h3>Testing</h3><p>We check that everything works, find the problems and fix them.</p></li>
+          <li data-step="5"><h3>Launch</h3><p>Your site or software goes live, and you receive the agreed documentation.</p></li>
+          <li data-step="6"><h3>Care</h3><p>We keep supporting and improving it under an agreed support plan.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="care" id="care" aria-labelledby="care-title">
+    <div class="wrap care-grid">
+      <div class="care-copy">
+        <h2 id="care-title">A website needs looking after, like a shop does</h2>
+        <div class="seg" role="group" aria-label="Choose with or without upkeep">
+          <button type="button" data-care="off" aria-pressed="true">Left alone</button>
+          <button type="button" data-care="on" aria-pressed="false">With monthly care</button>
+        </div>
+        <div class="range"><label for="months">Months since launch: <output id="month-out" for="months">9</output></label><input type="range" id="months" min="0" max="12" step="3" value="9"></div>
+        <p class="care-note" id="care-note" aria-live="polite"></p>
+        <p class="sample">An example of how a neglected website can decline.</p>
+      </div>
+      <div class="care-shop" id="care-shop"></div>
+      <div class="care-list">
+        <h3>What monthly care covers</h3>
+        <ul><li>Software and plugin updates</li><li>Routine backups</li><li>Uptime and basic security monitoring</li><li>A monthly website health check</li><li>Small content edits</li><li>Email support</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="packages" id="packages" aria-labelledby="pack-title">
+    <div class="wrap">
+      <h2 id="pack-title">Where is your business today?</h2>
+      <p class="lead">Choose your starting point and see the packages made for it.</p>
+      <div class="pack-tabs" id="pack-tabs" role="tablist" aria-label="Package groups"></div>
+      <div id="pack-panel" role="tabpanel" tabindex="0"></div>
+    </div>
+    <div class="wrap">
+      <form class="mix" id="mix">
+        <div class="mix-head"><h3>Or make your own package</h3><p>Tick only what you need. Send us the list and we will put together a package and a price for you.</p></div>
+        <div class="mix-groups" id="mix-groups"></div>
+        <div class="mix-foot"><p id="mix-count" aria-live="polite">Nothing picked yet</p><button class="btn btn-lamp" type="submit">Ask for this package</button></div>
+      </form>
+    </div>
+  </section>
+
+  <section class="faq" id="faq" aria-labelledby="faq-title">
+    <div class="wrap faq-grid">
+      <div class="faq-head"><h2 id="faq-title">FAQ</h2><p>Something else on your mind? <a href="#contact">Send us a message</a>.</p></div>
+      <div>
+        <details open><summary>How do I get started?</summary><p>Choose a package or send us a message about what you need. We ask a few questions, then send a written proposal to agree before any work begins.</p></details>
+        <details><summary>I don’t have a website yet. Which package should I choose?</summary><p>Look under “New business”. First Website suits a business that already has a logo. Brand and Website suits one that needs the look as well.</p></details>
+        <details><summary>I already have a website. Can you work with it?</summary><p>Yes. We can redesign it, fix problems, speed it up or take over the monthly upkeep. We look at the current site first so the quote matches the work.</p></details>
+        <details><summary>How much does it cost?</summary><p>It depends on the package and how much you need in it. You get a written quote before we start, with outside costs such as hosting listed separately.</p></details>
+        <details><summary>How long does a website take?</summary><p>That depends on the number of pages, the features and how soon the text and photos are ready. Your proposal includes an estimated timeline.</p></details>
+        <details><summary>What do you need from me?</summary><p>Your business details, any logo or photos you already have, and a few websites you like. If you are missing a logo, photos or designs, we can make them.</p></details>
+        <details><summary>Can I choose only a few services?</summary><p>Yes. Use “Make your own package” to tick what you need, from a single logo to a full mix of design, photo and web work.</p></details>
+        <details><summary>What if I want changes to the design?</summary><p>You see the work before it goes live and tell us what to change. The number of revision rounds is agreed in your proposal.</p></details>
+        <details><summary>Will my website work on phones?</summary><p>Yes. Every website we build is made to work on phones, tablets and computers.</p></details>
+        <details><summary>Can I update the website myself?</summary><p>Yes, if you want to. We can set up content management so you can change text and photos, or you can leave the edits to us with monthly care.</p></details>
+        <details><summary>Are hosting and the domain included?</summary><p>They are listed separately in your quote, along with any paid licences or services your project needs, so you can see each cost.</p></details>
+        <details><summary>What happens after the website is live?</summary><p>You receive the agreed documentation. If you want us to keep looking after it, choose a monthly care plan.</p></details>
+        <details><summary>Will people find me on Google?</summary><p>We set up the basics that help search engines read your website. Nobody can honestly promise a certain position in the results.</p></details>
+        <details><summary>Do you build mobile apps, automation and AI tools?</summary><p>Yes, when the project is a good fit. Tell us what you have in mind and we will be clear about what we can deliver.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <div class="wrap contact-grid">
+      <div class="contact-copy">
+        <h2 id="contact-title">Send us a message</h2>
+        <p>Tell us what you need. We will reply with questions or a proposal.</p>
+        <p>Or write to <a class="mail" id="mail" href="mailto:ruesdigitals@gmail.com">ruesdigitals@gmail.com</a></p>
+        <div class="postbox" id="postbox"></div>
+      </div>
+      <form class="letter" id="letter" novalidate>
+        <div class="two">
+          <div class="field"><label for="c-name">Your name</label><input id="c-name" name="name" autocomplete="name" required><span class="err" id="e-name"></span></div>
+          <div class="field"><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" required><span class="err" id="e-email"></span></div>
+          <div class="field"><label for="c-biz">Business name <small>optional</small></label><input id="c-biz" name="business" autocomplete="organization"></div>
+          <div class="field"><label for="c-url">Current website <small>optional</small></label><input id="c-url" name="website" inputmode="url" autocomplete="url"></div>
+        </div>
+        <div class="field"><label for="c-need">Package</label>
+          <select id="c-need" name="service"></select></div>
+        <div class="field"><label for="c-msg">Your message</label><textarea id="c-msg" name="message" rows="4" required></textarea><span class="err" id="e-msg"></span></div>
+        <button class="btn btn-blue" type="submit">Send message</button>
+        <p class="status" id="status" role="status"></p>
+      </form>
+    </div>
+    <div class="night" id="night" aria-hidden="true"></div>
+  </section>
+</main>
+
+<dialog class="demo" id="demo" aria-labelledby="demo-title">
+  <div class="demo-bar">
+    <div class="demo-name"><h2 id="demo-title" tabindex="-1"></h2><p id="demo-text"></p></div>
+    <button class="close" type="button" id="demo-close">Close</button>
+  </div>
+  <div class="demo-tools">
+    <div class="seg" id="demo-ba" role="group" aria-label="Compare before and after"><button type="button" data-view="before">Before</button><button type="button" data-view="after">After</button></div>
+    <div class="demo-own" id="demo-own"><label class="vh" for="demo-trade">Kind of business</label><select id="demo-trade"></select><div class="opts paints" id="demo-paint" role="radiogroup" aria-label="Colour"></div></div>
+    <div class="seg seg-size" role="group" aria-label="Screen size"><button type="button" data-size="wide" aria-pressed="true">Computer</button><button type="button" data-size="phone" aria-pressed="false">Phone</button></div>
+    <button class="link" type="button" id="demo-next">Next shop</button>
+  </div>
+  <div class="demo-stage"><div class="demo-frame" id="demo-frame"><div class="demo-scroll" id="demo-scroll" tabindex="0" role="region" aria-label="Demo website"></div></div></div>
+  <a class="demo-note" id="demo-note" href="#contact"><span>This can be your website, with your own preferences and the unique identity of your business. We’ll try our best to make you stand out.</span><b>Send us a message</b></a>
+</dialog>
+
+<footer class="foot">
+  <div class="wrap">
+    <a class="plaque" href="#top" aria-label="Rue’s Digitals, back to the top"><span>Rue’s Digitals</span></a>
+    <nav aria-label="Footer"><a href="#yours">Try your name</a><a href="#packages">Packages</a><a href="#services">Services</a><a href="#process">How we work</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
+    <p>The shops on this street are made up. Any likeness to a real business is a coincidence.</p>
+  </div>
+</footer>
+<noscript><p class="noscript">This site draws its street with JavaScript. Please turn it on to see the samples.</p></noscript>
+</body>
+</html>
