@@ -3,11 +3,11 @@
      The page also shows this address in the contact section. */
   const CONTACT_EMAIL = 'ruesdigitals@gmail.com';
 
-  const R = window.Rue, $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
+  const R = window.Rue, tr = R.tr, $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const state = { name: '', trade: 'shop', paint: 'blue', letter: 'poster' };
   const DEMO_W = 1120;
-  const shown = () => state.name.trim() || 'Your Shop';
+  const shown = () => state.name.trim() || tr('Your Shop');
 
   /* Shrink sign lettering until it fits its board */
   function fit(root) {
@@ -27,7 +27,7 @@
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'door'; b.dataset.i = i;
     b.style.left = 600 + i * 300 + 'px';
-    b.setAttribute('aria-label', s.id === 'yours' ? 'Your shop. Open a demo website' : `${s.name}. See its new website`);
+    b.setAttribute('aria-label', s.id === 'yours' ? 'Your shop. Open a demo website' : tr('{n}. See its new website', { n: s.name }));
     cam.append(b);
     signs[s.id] = $(`[data-shop="${s.id}"]`, cam);
     b.addEventListener('click', () => { if (!dragged) s.id === 'yours' ? openOwn(b) : openShop(i, b); });
@@ -79,8 +79,8 @@
 
   function showDemo(inPlace) {
     const own = open === 2 || open < 0, s = R.SHOPS[open], t = own ? null : STORY[s.id];
-    $('#demo-title').textContent = own ? (state.name.trim() ? `A demo website for ${state.name.trim()}` : 'A demo website for your business') : t[0];
-    $('#demo-text').textContent = own ? 'Scroll it, click it, change it. It is a sample, not a finished design.' : `${t[1]} The new version: ${t[2][0].toLowerCase() + t[2].slice(1)} This shop is made up.`;
+    $('#demo-title').textContent = own ? (state.name.trim() ? tr('A demo website for {n}', { n: state.name.trim() }) : 'A demo website for your business') : t[0];
+    $('#demo-text').textContent = own ? 'Scroll it, click it, change it. It is a sample, not a finished design.' : `${tr(t[1])} ${tr('The new version:')} ${((x) => x[0].toLowerCase() + x.slice(1))(tr(t[2]))} ${tr('This shop is made up.')}`;
     $('#demo-ba').hidden = $('#demo-next').hidden = own; $('#demo-own').hidden = !own;
     setView('after');
     if (!demo.open) { demo.showModal(); document.documentElement.classList.add('locked'); }
@@ -115,7 +115,7 @@
   $('#demo-note').addEventListener('click', (e) => {
     e.preventDefault(); const own = open === 2 || open < 0;
     closeDemo(false);
-    contactWith('Not sure yet', own ? `I tried the demo website${state.name.trim() ? ` for ${state.name.trim()}` : ''} (${R.TRADES[state.trade].label.toLowerCase()}) and would like something like it.` : '');
+    contactWith('Not sure yet', own ? tr(state.name.trim() ? 'I tried the demo website for {n} ({t}) and would like something like it.' : 'I tried the demo website ({t}) and would like something like it.', { n: state.name.trim(), t: tr(R.TRADES[state.trade].label).toLowerCase() }) : '');
   });
   $('#open-demo').onclick = (e) => { opener = e.currentTarget; showDemo(); };
 
@@ -138,7 +138,7 @@
   function paintSign() {
     const p = R.PAINT[state.paint], l = R.LETTERS[state.letter], t = $('.sign-text', yours);
     yours.style.setProperty('--fnew', p.front); yours.style.setProperty('--inew', p.ink); yours.style.setProperty('--dnew', p.deep);
-    t.textContent = state.name.trim() || 'Your name here'; t.style.fontFamily = l.css; t.style.fontWeight = l.weight;
+    t.textContent = state.name.trim() || tr('Your name here'); t.style.fontFamily = l.css; t.style.fontWeight = l.weight;
     $('.display', yours).innerHTML = R.art(state.trade, p);
     fit(yours);
   }
@@ -214,7 +214,7 @@
     const c = [
       ['A customer writes', `<b>Sam</b><p>${T.enquiry}</p>`],
       ['They get an answer', `<b>${n}</b><p>Thanks, Sam. We have your message. Choose a time that suits you.</p>`],
-      ['It lands in the calendar', `<b>Thursday, 10:00</b><p>${T.event}, Sam</p>`],
+      ['It lands in the calendar', `<b>Thursday, 10:00</b><p>${tr('{e}, Sam', { e: tr(T.event) })}</p>`],
       ['You get one summary', `<b>New booking</b><p>Sam, Thursday at 10:00. Contact details saved.</p>`]
     ];
     string.innerHTML = c.map(([h, b], i) => `<li class="${i < lit ? 'lit' : ''}"><svg class="wire" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0 2Q50 34 100 2" vector-effect="non-scaling-stroke"/></svg><svg class="bulb" viewBox="0 0 40 56" aria-hidden="true"><rect x="14" y="0" width="12" height="13" fill="#0d1733"/><path class="glass" d="M20 12c12 0 17 9 17 18S30 50 20 50 3 39 3 30s5-18 17-18z"/><path d="M15 34l5-9 5 9" fill="none" stroke="#7a4d16" stroke-width="2"/></svg><h3>${h}</h3><div class="note">${b}</div></li>`).join('');
@@ -232,21 +232,21 @@
   const plan = '<g class="blueprint" fill="none" stroke="#1f4a99" stroke-width="2.5"><path d="M0 0v-330h300V0zM0 -330l14-84h272l14 84M4 -190h292M20 -142h170v108H20zM210 0v-142h70V0M40 -304h44v90H40zM128 -304h44v90h-44zM216 -304h44v90h-44z"/><path d="M0 34h300M0 28v12M300 28v12" stroke-width="1.6"/></g>';
   const plot = '<g class="plot"><path d="M-30 0h360" stroke="#5f6d94" stroke-width="5"/><path d="M6 0v-34M294 0v-34" stroke="#b98a4a" stroke-width="6"/><path d="M6 -28h288" stroke="#a93f35" stroke-width="2" stroke-dasharray="7 6"/><g transform="translate(96 0)"><path d="M8 0v-84M100 0v-84" stroke="#b98a4a" stroke-width="6"/><rect x="-10" y="-112" width="128" height="58" fill="#fff"/><text x="54" y="-76" text-anchor="middle" font-size="21" font-weight="700" fill="#1f4a99" font-family="\'Bricolage Grotesque\',Arial">Your plot</text></g></g>';
   const flowers = '<g class="tending"><path d="M22 -30h166v-9H22z" fill="#7a4d16"/><g fill="#2f6b52">' + [34, 58, 82, 106, 130, 154, 176].map((x) => `<circle cx="${x}" cy="-44" r="10"/>`).join('') + '</g><g fill="#f0b255">' + [30, 52, 78, 100, 126, 150, 178].map((x, i) => `<circle cx="${x}" cy="${-48 + (i % 2) * 6}" r="4"/>`).join('') + '</g><path d="M306 2l-10-96" stroke="#b98a4a" stroke-width="5"/><path d="M294 4l24-2-6-26h-12z" fill="#d2a567"/></g>';
-  $('#build').innerHTML = R.single({ id: 'build', trade: 'food', name: 'Open soon', paint: 'blue', letter: 'poster', wall: '#d6d3d2', roof: '#36436c', shutter: '#5f79a8', windows: [1, 1, 1], attic: [1, 1], pots: false, cls: 'on', alt: 'A small shop being planned, built and opened', before: plot, after: plan + scaffold + flowers }, '-44 -490 388 540');
+  $('#build').innerHTML = R.single({ id: 'build', trade: 'food', name: tr('Open soon'), paint: 'blue', letter: 'poster', wall: '#d6d3d2', roof: '#36436c', shutter: '#5f79a8', windows: [1, 1, 1], attic: [1, 1], pots: false, cls: 'on', alt: 'A small shop being planned, built and opened', before: plot, after: plan + scaffold + flowers }, '-44 -490 388 540');
   const build = $('#build'), steps = $$('#steps li');
   function step(k) {
     build.dataset.stage = k; steps.forEach((s) => s.classList.toggle('now', +s.dataset.step === k));
     $('.shop', build).classList.toggle('on', k >= 5);
-    const t = $('.sign-text', build); t.textContent = state.name.trim() || 'Your Shop'; fit(build);
+    const t = $('.sign-text', build); t.textContent = state.name.trim() || tr('Your Shop'); fit(build);
   }
   const pickStep = () => { const mid = innerHeight * (small() ? .68 : .5); let best = 1, d = 1e9; steps.forEach((s) => { const r = s.getBoundingClientRect(), x = Math.abs(r.top + 50 - mid); if (x < d) { d = x; best = +s.dataset.step; } }); if (+build.dataset.stage !== best) step(best); };
   step(1);
   let tick = false;
-  addEventListener('scroll', () => { if (tick) return; tick = true; requestAnimationFrame(() => { tick = false; pickStep(); $('.top').classList.toggle('solid', scrollY > innerHeight * .75); }); }, { passive: true });
+  addEventListener('scroll', () => { if (tick) return; tick = true; requestAnimationFrame(() => { tick = false; pickStep(); const past = scrollY > innerHeight * .75; $('.top').classList.toggle('solid', past); document.body.classList.toggle('past', past); }); }, { passive: true });
 
   /* ================= Care ================= */
   const wear = '<g class="wear"><g class="w3"><path d="M30 -132l26 22-6 14 20 18" fill="none" stroke="#1b2645" stroke-width="2"/><rect x="118" y="-112" width="44" height="54" fill="#f2f2ee" transform="rotate(5 140 -85)"/><path d="M126 -98h26M126 -88h26M126 -78h18" stroke="#8a93a8" stroke-width="3" transform="rotate(5 140 -85)"/></g><g class="w2" stroke="#4d7a4f" stroke-width="4" fill="none" stroke-linecap="round"><path d="M10 0q-2-18-12-24M14 0q0-22 6-30M20 0q4-14 14-18M288 0q-2-20-12-26M294 0q2-22 8-30M198 0q-4-12-10-14M203 0q2-16 8-20"/></g><g class="w4"><path d="M18 -146h174v114H18z" fill="#8b6b45"/><path d="M18 -118h174M18 -90h174M18 -62h174" stroke="#64492b" stroke-width="3"/><path d="M26 -132h3M26 -104h3M26 -76h3M182 -132h3M182 -104h3M182 -76h3" stroke="#2d2113" stroke-width="4"/></g></g>';
-  $('#care-shop').innerHTML = R.single({ id: 'care', trade: 'pro', name: 'Your Shop', oldName: 'Your Shop', paint: 'green', letter: 'poster', wall: '#c9c6cc', roof: '#465379', shutter: '#71859f', windows: [1, 1, 0], attic: [0, 1], pots: false, alt: 'A shop that wears down when nobody looks after it', after: wear });
+  $('#care-shop').innerHTML = R.single({ id: 'care', trade: 'pro', name: tr('Your Shop'), oldName: tr('Your Shop'), paint: 'green', letter: 'poster', wall: '#c9c6cc', roof: '#465379', shutter: '#71859f', windows: [1, 1, 0], attic: [0, 1], pots: false, alt: 'A shop that wears down when nobody looks after it', after: wear });
   const NOTES = { off: { 0: 'Opening day. Everything works.', 3: 'Plugins fall behind on updates.', 6: 'The contact form stops sending. Nobody notices.', 9: 'Pages load slowly on phones, and some visitors leave.', 12: 'The browser warns people before they enter.' }, on: { 0: 'Opening day. Everything works.', 3: 'Updates and backups are done. You get a health check each month.', 6: 'A form problem shows up in the monthly check and gets fixed.', 9: 'Text and photos have been refreshed with small edits.', 12: 'A year in, the site is current, backed up and still open for business.' } };
   let care = 'off';
   function drawCare() {
@@ -265,18 +265,18 @@
   function pack(i, focus) {
     $$('button', tabs).forEach((b, j) => { b.setAttribute('aria-selected', i === j); b.tabIndex = i === j ? 0 : -1; if (i === j && focus) b.focus(); });
     const g = P[i]; pp.setAttribute('aria-labelledby', 'pt-' + g.id);
-    pp.innerHTML = `<p class="pack-intro">${g.intro}</p><div class="packs n${g.items.length}">${g.items.map((k, j) => { const c = R.PAINT[k.paint]; return `<article class="pack" style="--f:${c.front};--i:${c.ink};--d:${c.deep};--n:${j}"><h3>${k.name}</h3><div class="pack-awn" aria-hidden="true"></div><div class="pack-in"><p>${k.who}</p>${k.price ? `<p class="pack-price">${k.price}</p>` : ''}<ul>${k.list.map((x) => `<li>${x}</li>`).join('')}</ul><button type="button" class="btn" data-pack="${k.name}" aria-label="Ask about ${k.name}">Ask about this</button></div></article>`; }).join('')}</div>`;
+    pp.innerHTML = `<p class="pack-intro">${g.intro}</p><div class="packs n${g.items.length}">${g.items.map((k, j) => { const c = R.PAINT[k.paint]; return `<article class="pack" style="--f:${c.front};--i:${c.ink};--d:${c.deep};--n:${j}"><h3>${k.name}</h3><div class="pack-awn" aria-hidden="true"></div><div class="pack-in"><p>${k.who}</p>${k.price ? `<p class="pack-price">${k.price}</p>` : ''}<ul>${k.list.map((x) => `<li>${x}</li>`).join('')}</ul><button type="button" class="btn" data-pack="${k.name}" aria-label="${tr('Ask about {n}', { n: tr(k.name) })}">Ask about this</button></div></article>`; }).join('')}</div>`;
   }
   $$('button', tabs).forEach((b, i) => { b.onclick = () => pack(i); b.onkeydown = (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); pack((i + d + P.length) % P.length, 1); } }; });
   pack(0);
-  pp.addEventListener('click', (e) => { const b = e.target.closest('[data-pack]'); if (b) contactWith(b.dataset.pack, `I am interested in the ${b.dataset.pack} package.`); });
+  pp.addEventListener('click', (e) => { const b = e.target.closest('[data-pack]'); if (b) contactWith(b.dataset.pack, tr('I am interested in the {n} package.', { n: tr(b.dataset.pack) })); });
 
   $('#mix-groups').innerHTML = window.RueServices.map(([h, l]) => `<fieldset><legend>${h}</legend>${l.map((x) => `<label><input type="checkbox" value="${x}"><span>${x}</span></label>`).join('')}</fieldset>`).join('');
   const picked = () => $$('#mix input:checked').map((x) => x.value);
-  $('#mix').addEventListener('change', () => { const n = picked().length; $('#mix-count').textContent = n ? `${n} ${n === 1 ? 'service' : 'services'} picked` : 'Nothing picked yet'; });
-  $('#mix').addEventListener('submit', (e) => { e.preventDefault(); const l = picked(); if (!l.length) { $('#mix-count').textContent = 'Tick at least one service first'; return $('#mix input').focus(); } contactWith('My own package', `I would like a package with:\n${l.map((x) => '- ' + x).join('\n')}`); });
+  $('#mix').addEventListener('change', () => { const n = picked().length; $('#mix-count').textContent = n ? tr(n === 1 ? '{n} service picked' : '{n} services picked', { n }) : 'Nothing picked yet'; });
+  $('#mix').addEventListener('submit', (e) => { e.preventDefault(); const l = picked(); if (!l.length) { $('#mix-count').textContent = 'Tick at least one service first'; return $('#mix input').focus(); } contactWith('My own package', `${tr('I would like a package with:')}\n${l.map((x) => '- ' + tr(x)).join('\n')}`); });
 
-  $('#c-need').innerHTML = '<option>Not sure yet</option><option>My own package</option>' + P.map((g) => `<optgroup label="${g.tab}">${g.items.map((k) => `<option>${k.name}</option>`).join('')}</optgroup>`).join('');
+  $('#c-need').innerHTML = '<option value="Not sure yet">Not sure yet</option><option value="My own package">My own package</option>' + P.map((g) => `<optgroup label="${g.tab}">${g.items.map((k) => `<option value="${k.name}">${k.name}</option>`).join('')}</optgroup>`).join('');
   let auto = '';
   function contactWith(need, text) {
     const m = $('#c-msg'); $('#c-need').value = need;
@@ -305,7 +305,7 @@
     const d = Object.fromEntries(new FormData(form));
     const body = `Name: ${d.name}\nEmail: ${d.email}\nBusiness: ${d.business || '-'}\nWebsite: ${d.website || '-'}\nPackage: ${d.service}\n\n${d.message}`;
     const box = $('#postbox'); box.classList.remove('sent'); void box.offsetWidth; box.classList.add('sent');
-    status.innerHTML = `Your email app should open with the message filled in. Press send there to finish. Nothing opened? <button type="button" class="link" id="copy">Copy the message</button> and email it to ${CONTACT_EMAIL}.`;
+    status.innerHTML = `Your email app should open with the message filled in. Press send there to finish. Nothing opened? <button type="button" class="link" id="copy">Copy the message</button> ${tr('and email it to {m}.', { m: CONTACT_EMAIL })}`;
     $('#copy').onclick = async (ev) => { try { await navigator.clipboard.writeText(body); ev.target.textContent = 'Message copied'; } catch { ev.target.textContent = 'Copy did not work. Please select your text above'; } };
     location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`${d.service}: ${d.business || d.name}`)}&body=${encodeURIComponent(body)}`;
   });
@@ -340,7 +340,7 @@
   function clock() {
     const n = new Date(), h = peekAt < 0 ? n.getHours() + n.getMinutes() / 60 : PREVIEW[peekAt];
     paintSky(h);
-    sky.textContent = peekAt < 0 ? `${innerWidth < 380 ? 'Your' : 'Sky synced to your'} local time: ${n.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}, ${partOf(h)}` : `Showing ${partOf(h)}. Click for ${peekAt < 3 ? partOf(PREVIEW[peekAt + 1]) : 'your local time'}`;
+    sky.textContent = peekAt < 0 ? tr(innerWidth < 380 ? 'Your local time: {t}, {p}' : 'Sky synced to your local time: {t}, {p}', { t: n.toLocaleTimeString(R.lang === 'ar' ? 'ar-u-nu-latn' : [], { hour: 'numeric', minute: '2-digit' }), p: tr(partOf(h)) }) : tr('Showing {p}. Click for {q}', { p: tr(partOf(h)), q: tr(peekAt < 3 ? partOf(PREVIEW[peekAt + 1]) : 'your local time') });
   }
   sky.title = 'Click to see the street at other times of day';
   sky.onclick = () => { peekAt = peekAt === 3 ? -1 : peekAt + 1; clock(); };
@@ -353,7 +353,19 @@
     ['.yours-head>*', '.controls>*', '.table', '.services h2', '.house', '.floor-panel', '.auto-head>*', '.string', '.steps h2', '.care-copy', '.care-shop', '.care-list', '.packages h2', '.packages .lead', '.pack-tabs', '#pack-panel', '.mix', '.faq-head', '.faq details', '.contact-copy', '.letter', '.night', '.foot .wrap'].forEach((q) => $$(q).forEach((el, i) => { el.classList.add('rv'); el.style.setProperty('--rd', Math.min(i, 5) * 90 + 'ms'); io.observe(el); }));
   }
 
+  /* ================= Kept when the visitor switches language ================= */
+  R.contact = contactWith;
+  const fields = () => $$('#letter input,#letter select,#letter textarea');
+  R.keep = () => ({ state, form: fields().map((x) => x.value), mix: picked(), chat: R.chatLog ? R.chatLog() : [] });
+  const K = R.kept;
+  if (K && K.state) {
+    Object.assign(state, K.state); fields().forEach((x, i) => (x.value = K.form[i]));
+    $$('#mix input').forEach((x) => (x.checked = K.mix.includes(x.value))); if (K.mix.length) $('#mix').dispatchEvent(new Event('change'));
+  }
+
   sync(); place(true); fit(document);
+  if (K && K.sec >= 0) { const s = $$('main>section')[K.sec], r = s.getBoundingClientRect(); history.scrollRestoration = 'manual'; scrollTo({ top: r.top + scrollY + r.height * K.at, behavior: 'instant' }); }
   document.documentElement.classList.add('ready');
   Promise.all(['Abril Fatface', 'Oleo Script', 'Archivo Black', 'Bricolage Grotesque'].map((f) => document.fonts.load(`20px "${f}"`))).then(() => fit(document), () => {});
+  document.fonts.addEventListener('loadingdone', () => fit(document));
 })();

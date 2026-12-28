@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>(function(){var d=document.documentElement,l;try{l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('rue-lang')}catch(e){}if(l==='ar'){d.lang='ar';d.dir='rtl'}setTimeout(function(){d.classList.add('ready')},4000)})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rue’s Digitals | Websites, software and branding for small businesses</title>
 <meta name="description" content="Rue’s Digitals builds websites, software and branding for small businesses. Type your business name and see a sample shopfront, website and brand.">
@@ -9,18 +10,22 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%231f4a99'/%3E%3Crect x='3' y='3' width='26' height='26' rx='2' fill='none' stroke='%23fff' stroke-width='1.6'/%3E%3Ctext x='16' y='22.5' text-anchor='middle' font-family='Arial' font-weight='700' font-size='18' fill='%23fff'%3ER%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Archivo+Black&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Oleo+Script&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Archivo+Black&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Oleo+Script&family=Aref+Ruqaa&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Lalezar&family=Rakkas&display=swap">
 <link rel="stylesheet" href="css/styles.css">
 <script src="js/street.js" defer></script>
 <script src="js/demo.js" defer></script>
 <script src="js/packages.js" defer></script>
+<script src="js/ar.js" defer></script>
+<script src="js/i18n.js" defer></script>
 <script src="js/app.js" defer></script>
+<script src="js/chat.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#yours">Skip to the main content</a>
 
 <header class="top" id="top">
   <a class="plaque" href="#top" aria-label="Rue’s Digitals, back to the top"><span>Rue’s Digitals</span></a>
+  <button class="lang" id="lang" type="button" lang="ar">العربية</button>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
   <nav id="menu" aria-label="Main">
     <a href="#services">Services</a>
@@ -191,13 +196,13 @@
       <form class="letter" id="letter" novalidate>
         <div class="two">
           <div class="field"><label for="c-name">Your name</label><input id="c-name" name="name" autocomplete="name" required><span class="err" id="e-name"></span></div>
-          <div class="field"><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" required><span class="err" id="e-email"></span></div>
+          <div class="field"><label for="c-email">Email</label><input id="c-email" name="email" type="email" dir="ltr" autocomplete="email" required><span class="err" id="e-email"></span></div>
           <div class="field"><label for="c-biz">Business name <small>optional</small></label><input id="c-biz" name="business" autocomplete="organization"></div>
-          <div class="field"><label for="c-url">Current website <small>optional</small></label><input id="c-url" name="website" inputmode="url" autocomplete="url"></div>
+          <div class="field"><label for="c-url">Current website <small>optional</small></label><input id="c-url" name="website" dir="ltr" inputmode="url" autocomplete="url"></div>
         </div>
         <div class="field"><label for="c-need">Package</label>
           <select id="c-need" name="service"></select></div>
-        <div class="field"><label for="c-msg">Your message</label><textarea id="c-msg" name="message" rows="4" required></textarea><span class="err" id="e-msg"></span></div>
+        <div class="field"><label for="c-msg">Your message</label><textarea id="c-msg" dir="auto" name="message" rows="4" required></textarea><span class="err" id="e-msg"></span></div>
         <button class="btn btn-blue" type="submit">Send message</button>
         <p class="status" id="status" role="status"></p>
       </form>
@@ -228,6 +233,15 @@
     <p>The shops on this street are made up. Any likeness to a real business is a coincidence.</p>
   </div>
 </footer>
+<button class="ask" id="ask" type="button" aria-expanded="false" aria-controls="chat"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 5l8 6h10l8-6v17c0 8-6 13-13 13S7 30 7 22z" fill="#17264f"/><circle cx="15" cy="20" r="2.6" fill="#ffcf7d"/><circle cx="25" cy="20" r="2.6" fill="#ffcf7d"/><path d="M18 26h4l-2 2.4z" fill="#ffcf7d"/></svg><span>Ask a question</span></button>
+<section class="chat" id="chat" role="dialog" aria-labelledby="chat-title" hidden>
+  <div class="chat-bar"><h2 id="chat-title">Ask us anything</h2><button type="button" class="close" id="chat-close">Close</button></div>
+  <p class="chat-info">AI assistant. It can make mistakes, so please don’t share passwords or card details.</p>
+  <div class="chat-log" id="chat-log" role="log" aria-label="Conversation" tabindex="0"></div>
+  <div class="chat-sug" id="chat-sug" role="group" aria-label="Suggested questions"></div>
+  <form class="chat-form" id="chat-form"><label class="vh" for="chat-in">Type your question</label><textarea id="chat-in" rows="1" maxlength="600" dir="auto" placeholder="Type your question" enterkeyhint="send"></textarea><button class="btn btn-blue" type="submit">Send</button></form>
+  <button type="button" class="link" id="chat-human">Send us a message</button>
+</section>
 <noscript><p class="noscript">This site draws its street with JavaScript. Please turn it on to see the samples.</p></noscript>
 </body>
 </html>

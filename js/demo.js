@@ -86,7 +86,7 @@
       if ('join' in D) { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); b.textContent = on ? 'Joined' : 'Join'; }
       const g = b.closest('[data-group]');
       if (g) { g.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b)); const say = b.closest('.d-pick')?.querySelector('.d-say'); if (say) say.textContent = ''; if (D.menu) dm.querySelectorAll('[data-panel]').forEach((x) => (x.hidden = x.dataset.panel !== D.menu)); }
-      if ('book' in D || 'quote' in D) { const picks = [...b.closest('.d-pick').querySelectorAll('[aria-pressed=true]')].map((x) => x.textContent).join(', '); b.closest('.d-pick').querySelector('.d-say').textContent = `Demo: “${picks}” would now arrive in your inbox${'book' in D ? ' and calendar' : ''}.`; }
+      if ('book' in D || 'quote' in D) { const picks = [...b.closest('.d-pick').querySelectorAll('[aria-pressed=true]')].map((x) => x.textContent).join(R.lang === 'ar' ? '، ' : ', '); b.closest('.d-pick').querySelector('.d-say').textContent = R.tr('book' in D ? 'Demo: “{p}” would now arrive in your inbox and calendar.' : 'Demo: “{p}” would now arrive in your inbox.', { p: picks }); }
     });
   };
 })();

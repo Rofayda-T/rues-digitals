@@ -1,0 +1,8 @@
+{
+  "name": "rues-digitals",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0"
+  }
+}

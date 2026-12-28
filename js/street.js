@@ -14,10 +14,10 @@
   };
 
   const LETTERS = {
-    poster: { label: 'Poster',  css: "'Abril Fatface', Georgia, serif", weight: 400 },
-    script: { label: 'Script',  css: "'Oleo Script', cursive", weight: 400 },
-    block:  { label: 'Block',   css: "'Archivo Black', Arial Black, sans-serif", weight: 400 },
-    modern: { label: 'Modern',  css: "'Bricolage Grotesque', Arial, sans-serif", weight: 700 }
+    poster: { label: 'Poster',  css: "'Abril Fatface', Rakkas, Georgia, serif", weight: 400 },
+    script: { label: 'Script',  css: "'Oleo Script', 'Aref Ruqaa', cursive", weight: 400 },
+    block:  { label: 'Block',   css: "'Archivo Black', Lalezar, Arial Black, sans-serif", weight: 400 },
+    modern: { label: 'Modern',  css: "'Bricolage Grotesque', 'IBM Plex Sans Arabic', Arial, sans-serif", weight: 700 }
   };
 
   const TRADES = {
@@ -229,11 +229,12 @@
 
   function oldSite(name) {
     const n = esc(name);
-    return `<div class="ms ms-old" role="img" aria-label="Dated sample website for ${n}"><div class="old-top">Welcome to ${n}!!</div><div class="old-row"><div class="old-nav"><u>Home</u><u>About Us</u><u>Links</u><u>Guestbook</u></div><div class="old-main"><b>*** SITE UNDER CONSTRUCTION ***</b><p>We are a business serving the local area. Please call during office hours for information about our services and prices.</p><div class="old-img">image not found</div><p>Best viewed on a desktop computer</p></div></div></div>`;
+    return `<div class="ms ms-old" role="img" aria-label="${Rue.tr('Dated sample website for {n}', { n })}"><div class="old-top">${Rue.tr('Welcome to {n}!!', { n })}</div><div class="old-row"><div class="old-nav"><u>Home</u><u>About Us</u><u>Links</u><u>Guestbook</u></div><div class="old-main"><b>*** SITE UNDER CONSTRUCTION ***</b><p>We are a business serving the local area. Please call during office hours for information about our services and prices.</p><div class="old-img">image not found</div><p>Best viewed on a desktop computer</p></div></div></div>`;
   }
 
   function initials(name) {
     const w = name.replace(/[^\p{L}\p{N} ]/gu, ' ').trim().split(/\s+/).filter(Boolean);
+    if (/^[\u0600-\u06ff]/.test(w[0] || '')) return w[0].replace(/^ال(?=..)/, '')[0]; // Arabic letters join, so one is enough
     return ((w[0] || 'R')[0] + (w[1] ? w[1][0] : '')).toUpperCase();
   }
 
