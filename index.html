@@ -18,7 +18,6 @@
 <script src="js/ar.js" defer></script>
 <script src="js/i18n.js" defer></script>
 <script src="js/app.js" defer></script>
-<script src="js/chat.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#yours">Skip to the main content</a>
@@ -233,15 +232,6 @@
     <p>The shops on this street are made up. Any likeness to a real business is a coincidence.</p>
   </div>
 </footer>
-<button class="ask" id="ask" type="button" aria-expanded="false" aria-controls="chat"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 5l8 6h10l8-6v17c0 8-6 13-13 13S7 30 7 22z" fill="#17264f"/><circle cx="15" cy="20" r="2.6" fill="#ffcf7d"/><circle cx="25" cy="20" r="2.6" fill="#ffcf7d"/><path d="M18 26h4l-2 2.4z" fill="#ffcf7d"/></svg><span>Ask a question</span></button>
-<section class="chat" id="chat" role="dialog" aria-labelledby="chat-title" hidden>
-  <div class="chat-bar"><h2 id="chat-title">Ask us anything</h2><button type="button" class="close" id="chat-close">Close</button></div>
-  <p class="chat-info">AI assistant. It can make mistakes, so please don’t share passwords or card details.</p>
-  <div class="chat-log" id="chat-log" role="log" aria-label="Conversation" tabindex="0"></div>
-  <div class="chat-sug" id="chat-sug" role="group" aria-label="Suggested questions"></div>
-  <form class="chat-form" id="chat-form"><label class="vh" for="chat-in">Type your question</label><textarea id="chat-in" rows="1" maxlength="600" dir="auto" placeholder="Type your question" enterkeyhint="send"></textarea><button class="btn btn-blue" type="submit">Send</button></form>
-  <button type="button" class="link" id="chat-human">Send us a message</button>
-</section>
 <noscript><p class="noscript">This site draws its street with JavaScript. Please turn it on to see the samples.</p></noscript>
 </body>
 </html>

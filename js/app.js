@@ -242,7 +242,7 @@
   const pickStep = () => { const mid = innerHeight * (small() ? .68 : .5); let best = 1, d = 1e9; steps.forEach((s) => { const r = s.getBoundingClientRect(), x = Math.abs(r.top + 50 - mid); if (x < d) { d = x; best = +s.dataset.step; } }); if (+build.dataset.stage !== best) step(best); };
   step(1);
   let tick = false;
-  addEventListener('scroll', () => { if (tick) return; tick = true; requestAnimationFrame(() => { tick = false; pickStep(); const past = scrollY > innerHeight * .75; $('.top').classList.toggle('solid', past); document.body.classList.toggle('past', past); }); }, { passive: true });
+  addEventListener('scroll', () => { if (tick) return; tick = true; requestAnimationFrame(() => { tick = false; pickStep(); $('.top').classList.toggle('solid', scrollY > innerHeight * .75); }); }, { passive: true });
 
   /* ================= Care ================= */
   const wear = '<g class="wear"><g class="w3"><path d="M30 -132l26 22-6 14 20 18" fill="none" stroke="#1b2645" stroke-width="2"/><rect x="118" y="-112" width="44" height="54" fill="#f2f2ee" transform="rotate(5 140 -85)"/><path d="M126 -98h26M126 -88h26M126 -78h18" stroke="#8a93a8" stroke-width="3" transform="rotate(5 140 -85)"/></g><g class="w2" stroke="#4d7a4f" stroke-width="4" fill="none" stroke-linecap="round"><path d="M10 0q-2-18-12-24M14 0q0-22 6-30M20 0q4-14 14-18M288 0q-2-20-12-26M294 0q2-22 8-30M198 0q-4-12-10-14M203 0q2-16 8-20"/></g><g class="w4"><path d="M18 -146h174v114H18z" fill="#8b6b45"/><path d="M18 -118h174M18 -90h174M18 -62h174" stroke="#64492b" stroke-width="3"/><path d="M26 -132h3M26 -104h3M26 -76h3M182 -132h3M182 -104h3M182 -76h3" stroke="#2d2113" stroke-width="4"/></g></g>';
@@ -354,9 +354,8 @@
   }
 
   /* ================= Kept when the visitor switches language ================= */
-  R.contact = contactWith;
   const fields = () => $$('#letter input,#letter select,#letter textarea');
-  R.keep = () => ({ state, form: fields().map((x) => x.value), mix: picked(), chat: R.chatLog ? R.chatLog() : [] });
+  R.keep = () => ({ state, form: fields().map((x) => x.value), mix: picked() });
   const K = R.kept;
   if (K && K.state) {
     Object.assign(state, K.state); fields().forEach((x, i) => (x.value = K.form[i]));
